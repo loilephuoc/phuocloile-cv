@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Lê Phước Lợi — Medical Physicist (Radiotherapy), Ho Chi Minh City. 8 years of clinical radiotherapy experience across Elekta and Varian platforms." />
+    <link rel="icon" href="data:," />
+    <title>Lê Phước Lợi — Medical Physicist (Radiotherapy)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #e8edef;
+        --sheet: #ffffff;
+        --ink: #1b2a31;
+        --ink-soft: #43565f;
+        --ink-faint: #71858e;
+        --teal: #14635e;
+        --teal-soft: #e3efed;
+        --rule: #d7e0e3;
+        --rule-strong: #b9c9cd;
+        --chip-bg: #f2f6f6;
+        --shadow: 0 18px 50px rgba(20, 45, 55, 0.14), 0 2px 8px rgba(20, 45, 55, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e1519;
+          --sheet: #172228;
+          --ink: #e8eff1;
+          --ink-soft: #b3c3c9;
+          --ink-faint: #849aa2;
+          --teal: #5fc4b8;
+          --teal-soft: #1c3330;
+          --rule: #2a3a41;
+          --rule-strong: #3d525b;
+          --chip-bg: #1e2e35;
+          --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 15.5px;
+        line-height: 1.62;
+        padding: 28px 18px calc(44px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .wrap { max-width: 1020px; margin: 0 auto; }
+
+      /* ---------- toolbar (screen only) ---------- */
+      .toolbar {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+        margin-bottom: 16px;
+      }
+      .lang-toggle {
+        display: inline-flex; border: 1px solid var(--rule-strong);
+        border-radius: 999px; overflow: hidden; background: var(--sheet);
+      }
+      .lang-toggle button {
+        appearance: none; border: 0; background: transparent; color: var(--ink-soft);
+        font: inherit; font-size: 13.5px; font-weight: 600;
+        min-height: 40px; min-width: 64px; padding: 8px 16px; cursor: pointer;
+      }
+      .lang-toggle button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+      @media (prefers-color-scheme: dark) {
+        .lang-toggle button[aria-pressed="true"] { color: #0c1a18; }
+      }
+      .lang-toggle button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+      /* ---------- sheet ---------- */
+      .sheet {
+        background: var(--sheet); border-radius: 6px; box-shadow: var(--shadow);
+        padding: 54px 58px 48px;
+      }
+
+      header.cv-head { border-bottom: 3px double var(--rule-strong); padding-bottom: 26px; }
+      .name {
+        font-family: "Playfair Display", "Noto Serif", Georgia, serif;
+        font-size: clamp(34px, 5.4vw, 48px); font-weight: 600;
+        line-height: 1.12; margin: 0; letter-spacing: 0.01em;
+      }
+      .role {
+        margin: 10px 0 0; color: var(--teal);
+        font-size: 13.5px; font-weight: 700;
+        letter-spacing: 0.22em; text-transform: uppercase;
+      }
+      .contact {
+        margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 14px;
+        color: var(--ink-soft); font-size: 14.5px; align-items: center;
+      }
+      .contact .sep { color: var(--ink-faint); }
+      .contact a {
+        color: var(--ink); font-weight: 600; text-decoration: none;
+        border-bottom: 1px solid var(--rule-strong); padding: 4px 0;
+      }
+      .contact a:hover { color: var(--teal); border-bottom-color: var(--teal); }
+
+      .summary { margin-top: 28px; font-size: 16.5px; line-height: 1.72; color: var(--ink); max-width: 46em; }
+      .summary strong { font-weight: 700; }
+
+      .stats {
+        margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+      }
+      .stat { padding: 16px 20px 14px; }
+      .stat + .stat { border-left: 1px solid var(--rule); }
+      .stat .big {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 27px; font-weight: 600; color: var(--teal); line-height: 1.15;
+      }
+      .stat .small { margin-top: 3px; font-size: 12.5px; color: var(--ink-faint); line-height: 1.45; }
+
+      .columns {
+        margin-top: 8px; display: grid;
+        grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+        gap: 0 52px;
+      }
+      section { margin-top: 34px; }
+      h2 {
+        margin: 0 0 18px; font-size: 12.5px; font-weight: 700;
+        letter-spacing: 0.24em; text-transform: uppercase; color: var(--teal);
+        display: flex; align-items: center; gap: 14px;
+      }
+      h2::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+
+      /* experience timeline */
+      .job { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 22px; padding: 4px 0 22px; }
+      .job:last-child { padding-bottom: 2px; }
+      .job .when {
+        font-size: 13px; font-weight: 600; color: var(--ink-faint);
+        padding-top: 3px; white-space: nowrap; font-variant-numeric: tabular-nums;
+      }
+      .job .what { border-left: 1px solid var(--rule); padding-left: 22px; position: relative; }
+      .job .what::before {
+        content: ""; position: absolute; left: -4.5px; top: 9px;
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--sheet); border: 2px solid var(--teal);
+      }
+      .job h3 { margin: 0; font-size: 16.5px; font-weight: 700; line-height: 1.4; }
+      .job .org { color: var(--ink-soft); font-weight: 500; }
+      .job ul { margin: 8px 0 0; padding: 0; list-style: none; }
+      .job li { position: relative; padding-left: 16px; margin-top: 4px; color: var(--ink-soft); font-size: 14.5px; }
+      .job li::before { content: "–"; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+      .job p.note { margin: 6px 0 0; color: var(--ink-soft); font-size: 14.5px; }
+
+      /* sidebar */
+      aside section:first-child { margin-top: 34px; }
+      .edu { margin-bottom: 18px; }
+      .edu:last-child { margin-bottom: 0; }
+      .edu .when { font-size: 12.5px; font-weight: 600; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+      .edu h3 { margin: 2px 0 0; font-size: 15px; font-weight: 700; line-height: 1.45; }
+      .edu p { margin: 2px 0 0; color: var(--ink-soft); font-size: 14px; }
+
+      .group-label {
+        margin: 16px 0 8px; font-size: 12px; font-weight: 700;
+        letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint);
+      }
+      .group-label:first-of-type { margin-top: 0; }
+      .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--rule);
+        border-radius: 999px; padding: 4px 12px;
+        font-size: 13px; font-weight: 500; color: var(--ink);
+      }
+      .plain-list { margin: 0; padding: 0; list-style: none; }
+      .plain-list li {
+        position: relative; padding-left: 16px; margin-top: 5px;
+        color: var(--ink-soft); font-size: 14.5px;
+      }
+      .plain-list li::before { content: "–"; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+      .training-when { font-size: 12.5px; font-weight: 600; color: var(--ink-faint); margin: -8px 0 8px; }
+      aside p.body { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+
+      footer.cv-foot {
+        margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule);
+        display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between;
+        color: var(--ink-faint); font-size: 13.5px;
+      }
+      footer.cv-foot a { color: var(--ink-soft); font-weight: 600; text-decoration: none; padding: 4px 0; }
+      footer.cv-foot a:hover { color: var(--teal); }
+
+      @media (max-width: 820px) {
+        body { padding: 16px 12px calc(36px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .sheet { padding: 34px 24px 36px; }
+        .columns { grid-template-columns: 1fr; }
+        .stats { grid-template-columns: 1fr; }
+        .stat { padding: 13px 4px 11px; display: flex; align-items: baseline; gap: 14px; }
+        .stat + .stat { border-left: 0; border-top: 1px solid var(--rule); }
+        .stat .big { font-size: 23px; white-space: nowrap; }
+        .stat .small { margin-top: 0; }
+        .job { grid-template-columns: 1fr; gap: 2px; }
+        .job .when { padding-top: 0; }
+        .job .what { border-left: 0; padding-left: 0; }
+        .job .what::before { display: none; }
+      }
+
+      /* ---------- print ---------- */
+      @media print {
+        @page { margin: 14mm 15mm; }
+        :root {
+          --sheet: #ffffff; --ink: #16242b; --ink-soft: #37494f;
+          --ink-faint: #5d7077; --teal: #0f5a55; --rule: #cfdadd;
+          --rule-strong: #9db4b9; --chip-bg: #f4f7f7;
+        }
+        body { background: #fff; padding: 0; font-size: 11.5pt; }
+        .toolbar { display: none !important; }
+        .wrap { max-width: none; }
+        .sheet { box-shadow: none; border-radius: 0; padding: 0; }
+        .summary { font-size: 12pt; }
+        .job, .edu, .stat { break-inside: avoid; }
+        section { break-inside: avoid-page; }
+        a { color: inherit; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="lang-toggle" role="group" aria-label="Language / Ngôn ngữ">
+          <button type="button" id="btn-en" aria-pressed="true">English</button>
+          <button type="button" id="btn-vi" aria-pressed="false">Tiếng Việt</button>
+        </div>
+      </div>
+
+      <main class="sheet">
+        <header class="cv-head">
+          <h1 class="name">Lê Phước Lợi</h1>
+          <p class="role" data-i18n="role">Medical Physicist · Radiotherapy</p>
+          <div class="contact">
+            <span data-i18n="location">Ho Chi Minh City, Vietnam</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="mailto:loi@phuocloile.cv">loi@phuocloile.cv</a>
+          </div>
+        </header>
+
+        <p class="summary" data-i18n="summary">Medical physicist with 8 years of clinical radiotherapy experience across both Elekta and Varian platforms. Practice spans linear-accelerator QA/QC, dosimetry and dose calibration, and treatment planning — from 3D-CRT and IMRT/VMAT to SBRT, SRS and HyperArc — in Eclipse, Monaco and Pinnacle, with clinical experience in ARIA and MOSAIQ. English has been a working language throughout hospital practice at FV Hospital and Vinmec Central Park.</p>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="big" data-i18n="stat1big">8 years</div>
+            <div class="small" data-i18n="stat1small">of clinical radiotherapy experience</div>
+          </div>
+          <div class="stat">
+            <div class="big">Elekta · Varian</div>
+            <div class="small" data-i18n="stat2small">both major linear-accelerator platforms</div>
+          </div>
+          <div class="stat">
+            <div class="big">IMRT/VMAT</div>
+            <div class="small" data-i18n="stat3small">plus 3D-CRT, SBRT, SRS and HyperArc planning</div>
+          </div>
+        </div>
+
+        <div class="columns">
+          <div class="main-col">
+            <section aria-labelledby="h-experience">
+              <h2 id="h-experience" data-i18n="hExperience">Experience</h2>
+
+              <article class="job">
+                <div class="when" data-i18n="whenNow">2022 – Present</div>
+                <div class="what">
+                  <h3 data-i18n="job0title">Career break</h3>
+                  <p class="note" data-i18n="job0note">Time away from clinical practice for family responsibilities, with continuing specialty review and English study.</p>
+                </div>
+              </article>
+
+              <article class="job">
+                <div class="when">2019 – 2022</div>
+                <div class="what">
+                  <h3><span data-i18n="job1title">Medical Physicist</span> <span class="org">— Vinmec Central Park</span></h3>
+                  <ul>
+                    <li data-i18n="job1a">QA/QC of the Varian TrueBeam linear accelerator</li>
+                    <li data-i18n="job1b">Dosimetry and dose calibration</li>
+                    <li data-i18n="job1c">IMRT/VMAT, SBRT, SRS and HyperArc treatment planning in Eclipse</li>
+                    <li data-i18n="job1d">Clinical workflow in ARIA</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="job">
+                <div class="when">2014 – 2019</div>
+                <div class="what">
+                  <h3><span data-i18n="job2title">Oncology Technician (Radiotherapy)</span> <span class="org">— <span data-i18n="fvName">FV Hospital</span></span></h3>
+                  <ul>
+                    <li data-i18n="job2a">QA/QC of Elekta Precise and Elekta Infinity linear accelerators</li>
+                    <li data-i18n="job2b">3D-CRT treatment planning in Pinnacle</li>
+                    <li data-i18n="job2c">IMRT/VMAT treatment planning in Monaco</li>
+                    <li data-i18n="job2d">Clinical workflow in MOSAIQ</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="job">
+                <div class="when">2013 – 2014</div>
+                <div class="what">
+                  <h3><span data-i18n="job3title">Radiotherapy Trainee</span> <span class="org">— <span data-i18n="choRay">Cho Ray Hospital</span></span></h3>
+                </div>
+              </article>
+
+              <article class="job">
+                <div class="when">2010 – 2014</div>
+                <div class="what">
+                  <h3><span data-i18n="job4title">Physics Teacher</span> <span class="org">— <span data-i18n="anNghia">THPT An Nghia</span></span></h3>
+                  <p class="note" data-i18n="job4note">Physics teaching at upper-secondary level.</p>
+                </div>
+              </article>
+            </section>
+          </div>
+
+          <aside>
+            <section aria-labelledby="h-education">
+              <h2 id="h-education" data-i18n="hEducation">Education</h2>
+              <div class="edu">
+                <div class="when">2014 – 2016</div>
+                <h3 data-i18n="edu1title">Master’s in Nuclear, Atomic and High Energy Physics</h3>
+                <p data-i18n="edu1org">Ho Chi Minh City University of Science</p>
+              </div>
+              <div class="edu">
+                <div class="when">2006 – 2010</div>
+                <h3 data-i18n="edu2title">Bachelor’s in Physics</h3>
+                <p data-i18n="edu2org">Ho Chi Minh City University of Education</p>
+                <p data-i18n="edu2note">With pedagogy certificate</p>
+              </div>
+            </section>
+
+            <section aria-labelledby="h-equipment">
+              <h2 id="h-equipment" data-i18n="hEquipment">Equipment &amp; Software</h2>
+              <p class="group-label" data-i18n="grpLinac">Linear accelerators</p>
+              <div class="chips">
+                <span class="chip">Elekta Precise</span>
+                <span class="chip">Elekta Infinity</span>
+                <span class="chip">Varian TrueBeam</span>
+              </div>
+              <p class="group-label" data-i18n="grpTps">Treatment planning</p>
+              <div class="chips">
+                <span class="chip">Eclipse</span>
+                <span class="chip">Monaco</span>
+                <span class="chip">Pinnacle</span>
+              </div>
+              <p class="group-label" data-i18n="grpOis">Oncology information systems</p>
+              <div class="chips">
+                <span class="chip">ARIA</span>
+                <span class="chip">MOSAIQ</span>
+              </div>
+            </section>
+
+            <section aria-labelledby="h-training">
+              <h2 id="hTraining">Specialist Training</h2>
+              <p class="training-when">2018 – 2019</p>
+              <ul class="plain-list">
+                <li>MOSAIQ</li>
+                <li>Infinity LINAC</li>
+                <li>CT Discovery RT</li>
+                <li data-i18n="trainEclipse">Eclipse 15.6 Admin and Operations</li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="h-language">
+              <h2 id="hLanguage">Language</h2>
+              <p class="body" data-i18n="languageBody">English used as a working language at FV Hospital and Vinmec Central Park.</p>
+            </section>
+
+            <section aria-labelledby="h-references">
+              <h2 id="hReferences">References</h2>
+              <p class="body" data-i18n="referencesBody">Available on request.</p>
+            </section>
+          </aside>
+        </div>
+
+        <footer class="cv-foot">
+          <span>Lê Phước Lợi — <span data-i18n="footRole">Medical Physicist (Radiotherapy)</span></span>
+          <a href="mailto:loi@phuocloile.cv">loi@phuocloile.cv</a>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      var VI = {
+        role: "Kỹ sư Vật lý Y khoa · Xạ trị",
+        location: "TP. Hồ Chí Minh, Việt Nam",
+        summary: "Kỹ sư vật lý y khoa với 8 năm kinh nghiệm lâm sàng xạ trị trên cả hai nền tảng Elekta và Varian. Công việc bao gồm kiểm tra và đảm bảo chất lượng (QA/QC) máy gia tốc tuyến tính, đo liều và hiệu chuẩn liều, cùng lập kế hoạch điều trị — từ 3D-CRT, IMRT/VMAT đến SBRT, SRS và HyperArc — trên Eclipse, Monaco và Pinnacle, với kinh nghiệm sử dụng ARIA và MOSAIQ trong lâm sàng. Tiếng Anh được sử dụng như ngôn ngữ làm việc trong suốt quá trình công tác tại Bệnh viện FV và Vinmec Central Park.",
+        stat1big: "8 năm",
+        stat1small: "kinh nghiệm lâm sàng xạ trị",
+        stat2small: "cả hai nền tảng máy gia tốc tuyến tính chính",
+        stat3small: "cùng lập kế hoạch 3D-CRT, SBRT, SRS và HyperArc",
+        hExperience: "Kinh nghiệm làm việc",
+        whenNow: "2022 – Nay",
+        job0title: "Nghỉ việc vì gia đình",
+        job0note: "Tạm rời công tác lâm sàng để chăm lo trách nhiệm gia đình, đồng thời tiếp tục ôn tập chuyên môn và học tiếng Anh.",
+        job1title: "Kỹ sư Vật lý Y khoa",
+        job1a: "QA/QC máy gia tốc tuyến tính Varian TrueBeam",
+        job1b: "Đo liều và hiệu chuẩn liều",
+        job1c: "Lập kế hoạch điều trị IMRT/VMAT, SBRT, SRS và HyperArc trên Eclipse",
+        job1d: "Quy trình lâm sàng trên ARIA",
+        job2title: "Kỹ thuật viên Ung bướu (Xạ trị)",
+        fvName: "Bệnh viện FV",
+        job2a: "QA/QC máy gia tốc tuyến tính Elekta Precise và Elekta Infinity",
+        job2b: "Lập kế hoạch điều trị 3D-CRT trên Pinnacle",
+        job2c: "Lập kế hoạch điều trị IMRT/VMAT trên Monaco",
+        job2d: "Quy trình lâm sàng trên MOSAIQ",
+        job3title: "Thực tập sinh Xạ trị",
+        choRay: "Bệnh viện Chợ Rẫy",
+        job4title: "Giáo viên Vật lý",
+        anNghia: "Trường THPT An Nghĩa",
+        job4note: "Giảng dạy Vật lý bậc trung học phổ thông.",
+        hEducation: "Học vấn",
+        edu1title: "Thạc sĩ Vật lý hạt nhân, nguyên tử và năng lượng cao",
+        edu1org: "Đại học Khoa học Tự nhiên TP. Hồ Chí Minh",
+        edu2title: "Cử nhân Vật lý",
+        edu2org: "Đại học Sư phạm TP. Hồ Chí Minh",
+        edu2note: "Kèm chứng chỉ sư phạm",
+        hEquipment: "Thiết bị & Phần mềm",
+        grpLinac: "Máy gia tốc tuyến tính",
+        grpTps: "Lập kế hoạch điều trị",
+        grpOis: "Hệ thống thông tin ung thư",
+        hTraining: "Đào tạo chuyên sâu",
+        trainEclipse: "Eclipse 15.6 — Quản trị và Vận hành",
+        hLanguage: "Ngôn ngữ",
+        languageBody: "Tiếng Anh được sử dụng như ngôn ngữ làm việc tại Bệnh viện FV và Vinmec Central Park.",
+        hReferences: "Người tham chiếu",
+        referencesBody: "Thông tin sẽ được cung cấp khi có yêu cầu.",
+        footRole: "Kỹ sư Vật lý Y khoa (Xạ trị)"
+      };
+
+      var nodes = document.querySelectorAll("[data-i18n]");
+      var EN = {};
+      nodes.forEach(function (el) { EN[el.getAttribute("data-i18n")] = el.textContent; });
+      // Headings without data-i18n in markup get their keys here:
+      var extra = { hTraining: "Specialist Training", hLanguage: "Language", hReferences: "References" };
+      Object.keys(extra).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) { el.setAttribute("data-i18n", id); EN[id] = extra[id]; }
+      });
+      nodes = document.querySelectorAll("[data-i18n]");
+
+      var btnEn = document.getElementById("btn-en");
+      var btnVi = document.getElementById("btn-vi");
+
+      function setLang(lang) {
+        var dict = lang === "vi" ? VI : EN;
+        nodes.forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.documentElement.lang = lang;
+        document.title = lang === "vi"
+          ? "Lê Phước Lợi — Kỹ sư Vật lý Y khoa (Xạ trị)"
+          : "Lê Phước Lợi — Medical Physicist (Radiotherapy)";
+        btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        btnVi.setAttribute("aria-pressed", lang === "vi" ? "true" : "false");
+      }
+      btnEn.addEventListener("click", function () { setLang("en"); });
+      btnVi.addEventListener("click", function () { setLang("vi"); });
+    </script>
+  </body>
+</html>
