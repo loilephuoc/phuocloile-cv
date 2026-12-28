@@ -245,31 +245,31 @@
 
       /* ---------- print: same layout as the web version, fitted to A4 ---------- */
       @media print {
-        @page { size: A4; margin: 9mm 13mm; }
+        @page { size: A4; margin: 8mm 13mm; }
         :root {
           --sheet: #ffffff; --ink: #16242b; --ink-soft: #37494f;
           --ink-faint: #5d7077; --teal: #0f5a55; --rule: #cfdadd;
           --rule-strong: #9db4b9; --chip-bg: #f4f7f7;
         }
         * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        body { background: #fff; padding: 0; font-size: 10pt; line-height: 1.44; }
+        body { background: #fff; padding: 0; font-size: 10pt; line-height: 1.4; }
         .toolbar { display: none !important; }
         .wrap { max-width: none; }
         .sheet { box-shadow: none; border-radius: 0; padding: 0; }
         a { color: inherit; }
 
-        header.cv-head { gap: 20px; padding-bottom: 8px; }
-        .name { font-size: 25pt; }
-        .role { margin-top: 5px; font-size: 10pt; }
-        .contact { margin-top: 7px; font-size: 10pt; }
-        .portrait { width: 24mm; height: 24mm; box-shadow: none; }
+        header.cv-head { gap: 20px; padding-bottom: 6px; }
+        .name { font-size: 24pt; }
+        .role { margin-top: 4px; font-size: 10pt; }
+        .contact { margin-top: 6px; font-size: 10pt; }
+        .portrait { width: 22mm; height: 22mm; box-shadow: none; }
 
-        .summary { margin-top: 9px; font-size: 10pt; line-height: 1.52; }
+        .summary { margin-top: 7px; font-size: 10pt; line-height: 1.46; }
 
-        .stats { margin-top: 9px; grid-template-columns: repeat(3, 1fr); }
-        .stat { display: block; padding: 6px 14px 5px; }
+        .stats { margin-top: 7px; grid-template-columns: repeat(3, 1fr); }
+        .stat { display: block; padding: 5px 14px 4px; }
         .stat + .stat { border-left: 1px solid var(--rule); border-top: 0; }
-        .stat .big { font-size: 15.5pt; white-space: normal; }
+        .stat .big { font-size: 15pt; white-space: normal; }
         .stat .small { margin-top: 1px; font-size: 8.5pt; }
 
         .columns {
@@ -277,33 +277,33 @@
           grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
           gap: 0 34px;
         }
-        section, aside section:first-child { margin-top: 11px; }
-        h2 { margin-bottom: 6px; font-size: 9.5pt; break-after: avoid; }
+        section, aside section:first-child { margin-top: 9px; }
+        h2 { margin-bottom: 5px; font-size: 9.5pt; break-after: avoid; }
 
-        .job { grid-template-columns: 78px minmax(0, 1fr); gap: 0 12px; padding: 2px 0 10px; }
+        .job { grid-template-columns: 78px minmax(0, 1fr); gap: 0 12px; padding: 2px 0 8px; }
         .job:last-child { padding-bottom: 0; }
         .job .when { padding-top: 2px; font-size: 9pt; }
         .job .what { border-left: 1px solid var(--rule); padding-left: 16px; }
         .job .what::before { display: block; }
         .job h3 { font-size: 11pt; }
-        .job ul { margin-top: 5px; }
-        .job li { margin-top: 2px; font-size: 10pt; }
-        .job p.note { margin-top: 4px; font-size: 10pt; }
+        .job ul { margin-top: 4px; }
+        .job li { margin-top: 1px; font-size: 9.8pt; }
+        .job p.note { margin-top: 3px; font-size: 9.8pt; }
 
-        .edu { margin-bottom: 8px; }
+        .edu { margin-bottom: 6px; }
         .edu .when { font-size: 8.5pt; }
         .edu h3 { font-size: 10.5pt; }
         .edu p { font-size: 9.25pt; }
 
-        .group-label { margin: 7px 0 4px; font-size: 8.5pt; }
+        .group-label { margin: 6px 0 3px; font-size: 8.5pt; }
         .group-label:first-of-type { margin-top: 0; }
         .chips { gap: 5px; }
         .chip { padding: 1px 9px; font-size: 8.75pt; }
-        .plain-list li { margin-top: 2px; font-size: 9.75pt; }
-        .training-when { margin: -3px 0 5px; font-size: 8.5pt; }
+        .plain-list li { margin-top: 1px; font-size: 9.75pt; }
+        .training-when { margin: -3px 0 4px; font-size: 8.5pt; }
         aside p.body { font-size: 9.75pt; }
 
-        footer.cv-foot { margin-top: 10px; padding-top: 7px; font-size: 9pt; }
+        footer.cv-foot { margin-top: 8px; padding-top: 6px; font-size: 9pt; }
 
         .job, .edu, .stat, footer.cv-foot { break-inside: avoid; }
       }
