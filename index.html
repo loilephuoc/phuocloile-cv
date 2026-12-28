@@ -5,6 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Lê Phước Lợi — Medical Physicist (Radiotherapy), Ho Chi Minh City. 8 years of clinical radiotherapy experience across Elekta and Varian platforms." />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Lê Phước Lợi — Medical Physicist (Radiotherapy)" />
+    <meta property="og:description" content="Medical Physicist (Radiotherapy) in Ho Chi Minh City — 8 years of clinical radiotherapy experience across Elekta and Varian platforms." />
+    <meta property="og:url" content="https://phuocloile.cv" />
+    <meta property="og:image" content="https://phuocloile.cv/portrait.jpg" />
+    <meta property="og:image:alt" content="Portrait of Lê Phước Lợi" />
+    <meta property="og:site_name" content="phuocloile.cv" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="vi_VN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Lê Phước Lợi — Medical Physicist (Radiotherapy)" />
+    <meta name="twitter:description" content="Medical Physicist (Radiotherapy) in Ho Chi Minh City — 8 years of clinical radiotherapy experience across Elekta and Varian platforms." />
+    <meta name="twitter:image" content="https://phuocloile.cv/portrait.jpg" />
+    <meta name="twitter:image:alt" content="Portrait of Lê Phước Lợi" />
     <link rel="icon" href="data:," />
     <title>Lê Phước Lợi — Medical Physicist (Radiotherapy)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,8 +70,18 @@
       /* ---------- toolbar (screen only) ---------- */
       .toolbar {
         display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
-        margin-bottom: 16px;
+        gap: 10px; margin-bottom: 16px;
       }
+      .pdf-btn {
+        appearance: none; display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid var(--rule-strong); border-radius: 999px;
+        background: var(--sheet); color: var(--teal);
+        font: inherit; font-size: 13.5px; font-weight: 600;
+        min-height: 40px; padding: 8px 16px; cursor: pointer;
+      }
+      .pdf-btn:hover { background: var(--teal-soft); border-color: var(--teal); }
+      .pdf-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+      .pdf-btn svg { flex: none; }
       .lang-toggle {
         display: inline-flex; border: 1px solid var(--rule-strong);
         border-radius: 999px; overflow: hidden; background: var(--sheet);
@@ -242,6 +266,10 @@
   <body>
     <div class="wrap">
       <div class="toolbar">
+        <button type="button" class="pdf-btn" id="btn-pdf">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+          <span data-i18n="downloadPdf">Download PDF</span>
+        </button>
         <div class="lang-toggle" role="group" aria-label="Language / Ngôn ngữ">
           <button type="button" id="btn-en" aria-pressed="true">English</button>
           <button type="button" id="btn-vi" aria-pressed="false">Tiếng Việt</button>
@@ -405,6 +433,7 @@
 
     <script>
       var VI = {
+        downloadPdf: "Tải PDF",
         role: "Kỹ sư Vật lý Y khoa · Xạ trị",
         location: "TP. Hồ Chí Minh, Việt Nam",
         summary: "Kỹ sư vật lý y khoa với 8 năm kinh nghiệm lâm sàng xạ trị trên cả hai nền tảng Elekta và Varian. Công việc bao gồm kiểm tra và đảm bảo chất lượng (QA/QC) máy gia tốc tuyến tính, đo liều và hiệu chuẩn liều, cùng lập kế hoạch điều trị — từ 3D-CRT, IMRT/VMAT đến SBRT, SRS và HyperArc — trên Eclipse, Monaco và Pinnacle, với kinh nghiệm sử dụng ARIA và MOSAIQ trong lâm sàng. Tiếng Anh được sử dụng như ngôn ngữ làm việc trong suốt quá trình công tác tại Bệnh viện FV và Vinmec Central Park.",
@@ -483,6 +512,7 @@
       }
       btnEn.addEventListener("click", function () { setLang("en"); });
       btnVi.addEventListener("click", function () { setLang("vi"); });
+      document.getElementById("btn-pdf").addEventListener("click", function () { window.print(); });
     </script>
   </body>
 </html>
